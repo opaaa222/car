@@ -1,0 +1,90 @@
+html, body {
+  width: 100%; height: 100%; margin: 0;
+  background: #020202; overflow: hidden;
+  font-family: 'Montserrat', sans-serif;
+  color: white; user-select: none;
+}
+
+/* საქარე მინა და 3D გზა */
+.windshield {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 60%;
+  overflow: hidden;
+  border-bottom: 10px solid #111;
+  box-shadow: inset 0 -20px 50px rgba(0,0,0,0.9);
+}
+
+.sky {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 50%;
+  background: linear-gradient(to bottom, #001122, #000);
+}
+
+.road-container {
+  position: absolute; bottom: -10%; left: 0;
+  width: 100%; height: 150%;
+  perspective: 600px;
+}
+
+.road {
+  position: absolute; bottom: 0; left: -50%;
+  width: 200%; height: 100%;
+  background-color: #1a1a1a;
+  transform-origin: bottom center;
+  transform: rotateX(75deg);
+  background-image: 
+    linear-gradient(90deg, transparent 48%, rgba(255,255,255,0.8) 48%, rgba(255,255,255,0.8) 52%, transparent 52%);
+  background-size: 100px 200px;
+  background-position: 0 0;
+  border-left: 20px solid #555;
+  border-right: 20px solid #555;
+  transition: transform 0.1s;
+}
+
+/* სალონის (Dashboard) დიზაინი */
+.dashboard {
+  position: absolute; bottom: 0; left: 0;
+  width: 100%; height: 40%;
+  background: linear-gradient(to bottom, #111, #050505);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 50px; box-sizing: border-box;
+  box-shadow: 0 -10px 30px rgba(0,0,0,0.8);
+}
+
+/* ძრავის ღილაკი */
+#engine-btn {
+  background: #222; border: 3px solid #555; border-radius: 50%;
+  width: 120px; height: 120px; color: #888;
+  font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: bold;
+  cursor: pointer; box-shadow: inset 0 0 15px rgba(0,0,0,0.8), 0 5px 15px rgba(0,0,0,0.5);
+  transition: 0.3s;
+}
+#engine-btn.engine-on {
+  border-color: #ff3333; color: #ff3333;
+  box-shadow: inset 0 0 20px rgba(255,50,50,0.4), 0 0 20px rgba(255,50,50,0.5);
+  text-shadow: 0 0 5px #ff3333;
+}
+
+/* გადაცემათა კოლოფი */
+.gears {
+  display: flex; gap: 15px; margin-top: 20px; font-family: 'Orbitron', sans-serif;
+}
+.gear {
+  font-size: 24px; color: #555; padding: 10px; border-bottom: 3px solid transparent; transition: 0.2s;
+}
+.gear.active { color: #00ffcc; border-bottom: 3px solid #00ffcc; text-shadow: 0 0 10px #00ffcc; }
+
+/* სპიდომეტრის კონტეინერი */
+.center-panel { width: 350px; height: 350px; position: relative; }
+canvas, svg { position: absolute; width: 100%; height: 100%; }
+svg { font-size: 85px; }
+
+/* საჭე */
+.steering-wheel { width: 250px; height: 250px; transition: transform 0.1s; }
+.steering-wheel svg { filter: drop-shadow(0 15px 10px rgba(0,0,0,0.8)); }
+
+/* ინსტრუქცია */
+.controls-hint {
+  position: absolute; top: 10px; width: 100%; text-align: center;
+  color: rgba(255,255,255,0.6); font-size: 14px; z-index: 100;
+}
